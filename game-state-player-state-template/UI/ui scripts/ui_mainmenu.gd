@@ -13,4 +13,4 @@ func _on_button_quitgame_pressed() -> void:
 func _on_button_license_pressed() -> void:
 	self.hide()
 	$"font-license".show()
-	$"font-license/font-license-control/font-license-bg/font-license-info".get_v_scroll_bar().value = 0
+	$"font-license/font-license-control/HBoxContainer/VBoxContainer/font-license-info".get_v_scroll_bar().value = 0

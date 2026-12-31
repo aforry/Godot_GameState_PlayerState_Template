@@ -30,7 +30,7 @@ func physics_update(delta):
 	else:
 		player.velocity.x = move_toward(player.velocity.x, 0, Global.PLAYER_FRICTION)
 	#signal state change on ground back to IDLE
-	#NOTE: an improvment could be adding a LANDING state that handles smoothly sliding velocity to 0 before IDLE
+	#NOTE: an improvement could be adding a LANDING state that handles smoothly sliding velocity to 0 before IDLE
 	if player.is_on_floor():
 		EventBus.update_player_state.emit(Global.PlayerState.IDLE)
 	player.move_and_slide()

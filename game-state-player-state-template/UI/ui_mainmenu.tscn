@@ -1,10 +1,11 @@
-[gd_scene load_steps=4 format=3 uid="uid://h37wt1rmvicv"]
+[gd_scene format=3 uid="uid://h37wt1rmvicv"]
 
 [ext_resource type="FontFile" uid="uid://ctgc65tkki634" path="res://Assets/Fonts/prstartk.ttf" id="1_ce80c"]
 [ext_resource type="Script" uid="uid://dogoay117636q" path="res://UI/ui scripts/ui_mainmenu.gd" id="1_uvod3"]
 [ext_resource type="Script" uid="uid://dql5oykj0uxau" path="res://UI/ui scripts/font_license.gd" id="3_17fjn"]
 
-[node name="Ui-mainmenu" type="Control"]
+[node name="Ui-mainmenu" type="Control" unique_id=1144448582]
+z_index = 20
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,7 +14,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_uvod3")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=369799016]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,53 +22,64 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="BG" type="ColorRect" parent="MarginContainer"]
+[node name="BG" type="ColorRect" parent="MarginContainer" unique_id=8139927]
 z_index = -1
 layout_mode = 2
 color = Color(0.23404235, 0.58380955, 0.5180103, 1)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1924205019]
 layout_mode = 2
 alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=30794017]
+custom_minimum_size = Vector2(1000, 0)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 alignment = 1
 
-[node name="Title" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+[node name="Title" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1527396349]
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("1_ce80c")
 theme_override_fonts/bold_font = ExtResource("1_ce80c")
 theme_override_fonts/bold_italics_font = ExtResource("1_ce80c")
 theme_override_fonts/italics_font = ExtResource("1_ce80c")
 theme_override_fonts/mono_font = ExtResource("1_ce80c")
+theme_override_font_sizes/normal_font_size = 80
 bbcode_enabled = true
 text = "[center]GAME
 TITLE[/center]
 
 "
 fit_content = true
+autowrap_mode = 0
 
-[node name="Button_newgame" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+[node name="Button_newgame" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=632007789]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_ce80c")
+theme_override_font_sizes/font_size = 80
 text = "NEW GAME"
 
-[node name="Button_quitgame" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+[node name="Button_quitgame" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=628812698]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_ce80c")
+theme_override_font_sizes/font_size = 80
 text = "QUIT GAME"
 
-[node name="Button_license" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+[node name="Button_license" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1403794591]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_ce80c")
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 32
 text = "Font License"
 
-[node name="font-license" type="CanvasLayer" parent="."]
+[node name="font-license" type="CanvasLayer" parent="." unique_id=908483238]
+visible = false
 script = ExtResource("3_17fjn")
 
-[node name="font-license-control" type="Control" parent="font-license"]
+[node name="font-license-control" type="Control" parent="font-license" unique_id=765234821]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -76,7 +88,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="font-license-bg" type="ColorRect" parent="font-license/font-license-control"]
+[node name="font-license-bg" type="ColorRect" parent="font-license/font-license-control" unique_id=913302125]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -85,16 +97,24 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="font-license-info" type="RichTextLabel" parent="font-license/font-license-control/font-license-bg"]
+[node name="HBoxContainer" type="HBoxContainer" parent="font-license/font-license-control" unique_id=1795333303]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 1
-text = "<< Press ESC to Close >>
 
+[node name="VBoxContainer" type="VBoxContainer" parent="font-license/font-license-control/HBoxContainer" unique_id=271323540]
+custom_minimum_size = Vector2(1920, 0)
+layout_mode = 2
+
+[node name="font-license-info" type="RichTextLabel" parent="font-license/font-license-control/HBoxContainer/VBoxContainer" unique_id=1659548020]
+custom_minimum_size = Vector2(1000, 1000)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 1
+text = "
 Copyright (c) 2001-2, codeman38 (https://www.zone38.net/font | zone38@zone38.net | codeman38@gmail.com)
 with Reserved Font Name Press Start K.
 
@@ -189,6 +209,14 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 "
+
+[node name="RichTextLabel" type="RichTextLabel" parent="font-license/font-license-control/HBoxContainer/VBoxContainer" unique_id=354521995]
+custom_minimum_size = Vector2(1000, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+bbcode_enabled = true
+text = "[center]<< Press ESC to Close >>[/center]"
+resize_font_to_fit = true
 
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/Button_newgame" to="." method="_on_button_newgame_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/Button_quitgame" to="." method="_on_button_quitgame_pressed"]

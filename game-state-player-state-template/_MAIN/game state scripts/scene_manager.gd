@@ -3,6 +3,8 @@ extends Node
 #instance the mainmenu node and debug ui
 @onready var mainmenu_instance := $"../Ui-mainmenu"
 @onready var hud_ui := $"../Ui-hud"
+@onready var subviewport := $"../SubViewportContainer/SubViewport"
+
 #these vars will be used when a signal is heard to change levels
 var scene_instance: Node
 var levelpath: String
@@ -17,7 +19,7 @@ func _ready() -> void:
 #update game state to MAINMENU
 #free scene tree of any previously loaded levels
 func loadMainMenu():
-	levelQueueFree()
+	unloadLevel()
 	mainmenu_instance.show()
 	EventBus.update_game_state.emit(Global.GameState.MAINMENU)
 
@@ -41,18 +43,20 @@ func loadMainMenu():
 #
 func loadLevel(level_num: int):
 	mainmenu_instance.hide()
-	levelQueueFree()
+	unloadLevel()
 	levelpath = "res://Levels/Level"+str(level_num)+".tscn"
 	scene_instance = load(levelpath).instantiate()
-	add_child(scene_instance)
+	subviewport.add_child(scene_instance)
 	EventBus.update_game_state.emit(Global.GameState.PLAYING)
 
 #this function frees the current instanced node from the scene tree
 #	NOTE we only ever .show() or .hide() UI nodes, NOT .queue_free()
 #		this is because we always want UI scenes in memory
-func levelQueueFree():
-	if scene_instance != null:
+func unloadLevel():
+	if scene_instance != null && is_instance_valid(scene_instance):
+		subviewport.remove_child(scene_instance)
 		scene_instance.queue_free()
+		await scene_instance.tree_exited
 
 func updateHUD():
 	hud_ui.update_display()

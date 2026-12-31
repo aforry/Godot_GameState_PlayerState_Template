@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://c1h7moqak5oq3"]
+[gd_scene format=3 uid="uid://c1h7moqak5oq3"]
 
 [ext_resource type="Script" uid="uid://c3ptvln6s0jbi" path="res://Characters/Player/player.gd" id="1_8k5s7"]
 [ext_resource type="Texture2D" uid="uid://st666kwcmuw2" path="res://Assets/Sprites/Player/player.png" id="2_7vev3"]
@@ -17,7 +17,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_7vev3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"fall",
 "speed": 5.0
 }, {
@@ -25,7 +25,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_7vev3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }, {
@@ -33,7 +33,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_7vev3")
 }],
-"loop": false,
+"loop": 0,
 "name": &"jump",
 "speed": 5.0
 }, {
@@ -41,32 +41,32 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_7vev3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk",
 "speed": 5.0
 }]
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" unique_id=845827162]
 script = ExtResource("1_8k5s7")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=849813879]
 shape = SubResource("RectangleShape2D_7h813")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=131712871]
 sprite_frames = SubResource("SpriteFrames_m0yi4")
 animation = &"walk"
 
-[node name="player_state_machine" type="Node" parent="."]
+[node name="player_state_machine" type="Node" parent="." unique_id=1210644627]
 script = ExtResource("16_8k5s7")
 
-[node name="idle" type="Node" parent="player_state_machine"]
+[node name="idle" type="Node" parent="player_state_machine" unique_id=1487399511]
 script = ExtResource("17_5elsd")
 
-[node name="walking" type="Node" parent="player_state_machine"]
+[node name="walking" type="Node" parent="player_state_machine" unique_id=1529438197]
 script = ExtResource("18_blwrb")
 
-[node name="jumping" type="Node" parent="player_state_machine"]
+[node name="jumping" type="Node" parent="player_state_machine" unique_id=2060714060]
 script = ExtResource("19_hvtal")
 
-[node name="falling" type="Node" parent="player_state_machine"]
+[node name="falling" type="Node" parent="player_state_machine" unique_id=1613767816]
 script = ExtResource("21_jec2i")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://b1w1pmce8t253"]
+[gd_scene format=3 uid="uid://b1w1pmce8t253"]
 
 [ext_resource type="Texture2D" uid="uid://c7lic4tk3xrrl" path="res://Assets/Tilesets/floortile.png" id="1_0cgsv"]
 
@@ -11,5 +11,5 @@ texture = ExtResource("1_0cgsv")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_ao1yf")
 
-[node name="FloorTiles" type="TileMapLayer"]
+[node name="FloorTiles" type="TileMapLayer" unique_id=512853132]
 tile_set = SubResource("TileSet_x1ndx")

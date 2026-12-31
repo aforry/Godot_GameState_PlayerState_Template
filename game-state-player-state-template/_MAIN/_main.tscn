@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://dvriplwumht4j"]
+[gd_scene format=3 uid="uid://dvriplwumht4j"]
 
 [ext_resource type="Script" uid="uid://4favg2jp2xeq" path="res://_MAIN/main.gd" id="1_03sfx"]
 [ext_resource type="Script" uid="uid://bc62cy1ciptr1" path="res://_MAIN/game state scripts/scene_manager.gd" id="2_usosw"]
@@ -7,17 +7,31 @@
 [ext_resource type="PackedScene" uid="uid://ddy3td35o7nft" path="res://UI/ui_pausemenu.tscn" id="5_lbyfs"]
 [ext_resource type="PackedScene" uid="uid://dbishru8o1eb4" path="res://UI/ui_hud.tscn" id="6_lbyfs"]
 
-[node name="Main" type="Node"]
+[node name="Main" type="Node" unique_id=1292744856]
 script = ExtResource("1_03sfx")
 
-[node name="SceneManager" type="Node" parent="."]
+[node name="SceneManager" type="Node" parent="." unique_id=625419939]
 script = ExtResource("2_usosw")
 
-[node name="GameStateMachine" type="Node" parent="."]
+[node name="GameStateMachine" type="Node" parent="." unique_id=1735033565]
 script = ExtResource("3_rno1c")
 
-[node name="Ui-mainmenu" parent="." instance=ExtResource("4_xwhgk")]
+[node name="Ui-mainmenu" parent="." unique_id=445832147 instance=ExtResource("4_xwhgk")]
 
-[node name="Ui-pausemenu" parent="." instance=ExtResource("5_lbyfs")]
+[node name="Ui-pausemenu" parent="." unique_id=1305600035 instance=ExtResource("5_lbyfs")]
 
-[node name="Ui-hud" parent="." instance=ExtResource("6_lbyfs")]
+[node name="Ui-hud" parent="." unique_id=1029842886 instance=ExtResource("6_lbyfs")]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1006829850]
+custom_minimum_size = Vector2(1920, 1080)
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+stretch = true
+stretch_shrink = 5
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=29404666]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(384, 216)
+render_target_update_mode = 4
