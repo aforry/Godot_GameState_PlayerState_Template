@@ -6,5 +6,5 @@ I may update this repo in the future as I develop improvements to my method over
 
 
 
-Note: as of 1/12/26 this is a Godot 4.5 project
+Note: as of 12/30/26 this is a Godot 4.8 project
 
